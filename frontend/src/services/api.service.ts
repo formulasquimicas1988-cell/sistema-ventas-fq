@@ -72,6 +72,17 @@ export const ventasService = {
     const response = await api.put(`/ventas/${id}/reactivar`);
     return response.data;
   },
+
+
+
+obtenerEstadisticas: async (year?: number, month?: number) => {
+  const params = new URLSearchParams();
+  if (year) params.append('year', year.toString());
+  if (month) params.append('month', month.toString());
+  
+  const response = await api.get(`/ventas/estadisticas?${params.toString()}`);
+  return response.data;
+},
 };
 
 // ============================================

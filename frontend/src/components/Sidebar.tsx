@@ -6,12 +6,15 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const Sidebar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(true);
+ const [isOpen, setIsOpen] = useState(false);  // ⬅️ Cambiar true por false
   const location = useLocation();
 
   const menuItems = [
-    { path: '/ventas', icon: '📊', label: 'Ventas' },
+     { path: '/dashboard', icon: '📊', label: 'Dashboard' },
+     { path: '/ventas', icon: '💵', label: 'Ventas' },
     { path: '/clientes', icon: '👥', label: 'Clientes' },
+    { path: '/compras', icon: '🛒', label: 'Compras' },           // 👈 NUEVO
+    { path: '/proveedores', icon: '🏭', label: 'Proveedores' },   // 👈 NUEVO
   ];
 
   const isActive = (path: string) => location.pathname.startsWith(path);
@@ -63,17 +66,18 @@ const Sidebar: React.FC = () => {
           <ul className="space-y-2">
             {menuItems.map((item) => (
               <li key={item.path}>
-                <Link
-                  to={item.path}
-                  className={`
-                    group flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200
-                    ${
-                      isActive(item.path)
-                        ? 'bg-white text-blue-600 shadow-lg scale-105'
-                        : 'text-blue-50 hover:bg-blue-500/30 hover:scale-105'
-                    }
-                  `}
-                >
+               <Link
+  to={item.path}
+  onClick={() => setIsOpen(false)}  // ⬅️ AGREGAR ESTA LÍNEA
+  className={`
+    group flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all duration-200
+    ${
+      isActive(item.path)
+        ? 'bg-white text-blue-600 shadow-lg scale-105'
+        : 'text-blue-50 hover:bg-blue-500/30 hover:scale-105'
+    }
+  `}
+>
                   <span className="text-2xl transition-transform group-hover:scale-110">
                     {item.icon}
                   </span>

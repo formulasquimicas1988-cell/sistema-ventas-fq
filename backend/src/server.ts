@@ -14,6 +14,8 @@ import { crearClienteFacturaAnulada } from './seeders/clienteFacturaAnulada.seed
 import vendedoresRoutes from './routes/vendedores.routes';
 import clientesRoutes from './routes/clientes.routes';
 import ventasRoutes from './routes/ventas.routes';
+import proveedorRoutes from './routes/proveedor.routes';     // 👈 NUEVO
+import compraRoutes from './routes/compra.routes';           // 👈 NUEVO
 
 // Configurar variables de entorno
 dotenv.config();
@@ -51,7 +53,9 @@ app.get('/', (req: Request, res: Response) => {
     endpoints: {
       vendedores: '/api/vendedores',
       clientes: '/api/clientes',
-      ventas: '/api/ventas'
+      ventas: '/api/ventas',
+      proveedores: '/api/proveedores',    // 👈 NUEVO
+      compras: '/api/compras'             // 👈 NUEVO
     }
   });
 });
@@ -60,6 +64,8 @@ app.get('/', (req: Request, res: Response) => {
 app.use('/api/vendedores', vendedoresRoutes);
 app.use('/api/clientes', clientesRoutes);
 app.use('/api/ventas', ventasRoutes);
+app.use('/api/proveedores', proveedorRoutes);    // 👈 NUEVO
+app.use('/api/compras', compraRoutes);           // 👈 NUEVO
 
 // Middleware para rutas no encontradas (404)
 app.use((req: Request, res: Response) => {

@@ -14,10 +14,14 @@ import {
   eliminarVenta,
   anularVenta,
   reactivarVenta,
-  busquedaAvanzada
+  busquedaAvanzada,
+  getEstadisticasVentas 
 } from '../controllers/ventas.controller';
 
+
+
 const router = Router();
+router.get('/estadisticas', getEstadisticasVentas);  
 
 // Búsqueda avanzada (debe ir ANTES de /mes para evitar conflictos)
 router.get('/busqueda-avanzada', busquedaAvanzada);  // ← AGREGAR ESTA LÍNEA

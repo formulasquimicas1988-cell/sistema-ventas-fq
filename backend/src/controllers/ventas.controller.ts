@@ -792,3 +792,28 @@ export const reactivarVenta = async (req: Request, res: Response): Promise<void>
 };
   
 
+// Obtener estadísticas de ventas para el dashboard
+export const getEstadisticasVentas = async (req: Request, res: Response) => {
+  try {
+    // Obtener año y mes de los query params (si no vienen, usar el actual)
+    const year = req.query.year ? Number(req.query.year) : new Date().getFullYear();
+    const month = req.query.month ? Number(req.query.month) : new Date().getMonth() + 1;
+
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `SELECT 
+        COUNT(*) as total_ventas,
+        SUM(total) as total_ventas_monto,
+        COUNT(*) as ventas_mes_actual_count,
+        SUM(total) as ventas_mes_actual,
+        SUM(CASE WHEN anulada = TRUE THEN 1 ELSE 0 END) as ventas_anuladas
+      FROM ventas
+      WHERE MONTH(fecha) = ? AND YEAR(fecha) = ? AND anulada = FALSE`,
+      [month, year]
+    );
+    
+    res.json(rows[0]);
+  } catch (error) {
+    console.error('Error al obtener estadísticas de ventas:', error);
+    res.status(500).json({ message: 'Error al obtener estadísticas de ventas' });
+  }
+};
