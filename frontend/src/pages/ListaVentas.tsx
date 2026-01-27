@@ -270,7 +270,7 @@ const handleExportarExcel = () => {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div className="max-w-[95%] mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img 
@@ -296,7 +296,7 @@ const handleExportarExcel = () => {
       </div>
 
       {/* Contenido principal */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-[95%] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
       {/* Selectores de fecha y exportación */}
 <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
@@ -409,7 +409,7 @@ const handleExportarExcel = () => {
         />
 
         {/* Tabla de ventas */}
-      {/* Tabla de ventas con scroll doble */}
+  {/* Tabla de ventas con scroll doble */}
 <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
   
   {/* SCROLL HORIZONTAL SUPERIOR */}
@@ -424,7 +424,7 @@ const handleExportarExcel = () => {
       }
     }}
   >
-    <div style={{ width: '1400px', height: '1px' }}></div>
+    <div style={{ width: '1600px', height: '1px' }}></div>
   </div>
 
   {/* TABLA CON SCROLL ABAJO */}
@@ -442,40 +442,40 @@ const handleExportarExcel = () => {
     <table className="min-w-full divide-y divide-gray-200">
       <thead className="bg-gray-50">
         <tr>
-          <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
             Fecha
           </th>
-          <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
             N° Factura
           </th>
-          <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
             Cliente
           </th>
-          <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 uppercase tracking-wider">
             Vendedor
           </th>
-          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-right text-sm font-medium text-gray-500 uppercase tracking-wider">
             Gravado
           </th>
-          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-right text-sm font-medium text-gray-500 uppercase tracking-wider">
             Impuesto
           </th>
-          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-right text-sm font-medium text-gray-500 uppercase tracking-wider">
             Exento
           </th>
-          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-right text-sm font-medium text-gray-500 uppercase tracking-wider">
             M. Exonerado
           </th>
-          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-right text-sm font-medium text-gray-500 uppercase tracking-wider">
             Subtotal
           </th>
-          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-right text-sm font-medium text-gray-500 uppercase tracking-wider">
             Total
           </th>
-          <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-center text-sm font-medium text-gray-500 uppercase tracking-wider">
             Estatus
           </th>
-          <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+          <th className="px-6 py-4 text-center text-sm font-medium text-gray-500 uppercase tracking-wider">
             Acciones
           </th>
         </tr>
@@ -486,64 +486,64 @@ const handleExportarExcel = () => {
             key={venta.id} 
             className={`hover:bg-gray-50 ${Boolean(venta.anulada) ? 'bg-gray-50 opacity-60' : ''}`}
           >
-            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
+            <td className="px-6 py-4 whitespace-nowrap text-base text-gray-900">
               {formatearFecha(venta.fecha)}
             </td>
-            <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
+            <td className="px-6 py-4 whitespace-nowrap text-base font-medium text-gray-900">
               {venta.numero_factura}
             </td>
-            <td className="px-4 py-3 text-sm text-gray-900">
+            <td className="px-6 py-4 text-base text-gray-900">
               {Boolean(venta.anulada) ? (
                 <span className="text-gray-400">-</span>
               ) : (
                 venta.cliente_nombre
               )}
             </td>
-            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-600">
+            <td className="px-6 py-4 whitespace-nowrap text-base text-gray-600">
               {Boolean(venta.anulada) ? (
                 <span className="text-gray-400">-</span>
               ) : (
                 venta.vendedor_nombre || '-'
               )}
             </td>
-            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
+            <td className="px-6 py-4 whitespace-nowrap text-base text-gray-900 text-right">
               <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
                 {formatearMoneda(Number(venta.gravado))}
               </span>
             </td>
-            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
+            <td className="px-6 py-4 whitespace-nowrap text-base text-gray-900 text-right">
               <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
                 {formatearMoneda(Number(venta.impuesto))}
               </span>
             </td>
-            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
+            <td className="px-6 py-4 whitespace-nowrap text-base text-gray-900 text-right">
               <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
                 {formatearMoneda(Number(venta.exento))}
               </span>
             </td>
-            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
+            <td className="px-6 py-4 whitespace-nowrap text-base text-gray-900 text-right">
               <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
                 {formatearMoneda(Number(venta.monto_exonerado || 0))}
               </span>
             </td>
-            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
+            <td className="px-6 py-4 whitespace-nowrap text-base text-gray-900 text-right">
               <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
                 {formatearMoneda(Number(venta.subtotal))}
               </span>
             </td>
-            <td className="px-4 py-3 whitespace-nowrap text-sm font-bold text-gray-900 text-right">
+            <td className="px-6 py-4 whitespace-nowrap text-base font-bold text-gray-900 text-right">
               <span className={Boolean(venta.anulada) ? 'line-through text-gray-400' : ''}>
                 {formatearMoneda(Number(venta.total))}
               </span>
             </td>
-            <td className="px-4 py-3 whitespace-nowrap">
-              <span className={`inline-flex px-3 py-1 text-xs rounded-full ${
+            <td className="px-6 py-4 whitespace-nowrap">
+              <span className={`inline-flex px-3 py-1 text-sm rounded-full ${
                 getEstatusColor(venta.estatus, Boolean(venta.anulada))
               }`}>
                 {Boolean(venta.anulada) ? 'ANULADA' : venta.estatus}
               </span>
             </td>
-            <td className="px-4 py-3 whitespace-nowrap text-sm">
+            <td className="px-6 py-4 whitespace-nowrap text-base">
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => navigate(`/ventas/${venta.id}`)}
@@ -574,28 +574,28 @@ const handleExportarExcel = () => {
         {/* FILA DE TOTALES */}
         {ventasFiltradas.length > 0 && (
           <tr className="bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold border-t-4 border-blue-800">
-            <td colSpan={4} className="px-4 py-5 text-base text-white text-right uppercase tracking-wider">
+            <td colSpan={4} className="px-6 py-5 text-lg text-white text-right uppercase tracking-wider">
               💰 TOTALES DEL MES:
             </td>
-            <td className="px-4 py-5 text-base text-white text-right">
+            <td className="px-6 py-5 text-lg text-white text-right">
               {formatearMoneda(totales.gravado)}
             </td>
-            <td className="px-4 py-5 text-base text-white text-right">
+            <td className="px-6 py-5 text-lg text-white text-right">
               {formatearMoneda(totales.impuesto)}
             </td>
-            <td className="px-4 py-5 text-base text-white text-right">
+            <td className="px-6 py-5 text-lg text-white text-right">
               {formatearMoneda(totales.exento)}
             </td>
-            <td className="px-4 py-5 text-base text-white text-right">
+            <td className="px-6 py-5 text-lg text-white text-right">
               {formatearMoneda(totales.monto_exonerado)}
             </td>
-            <td className="px-4 py-5 text-base text-white text-right">
+            <td className="px-6 py-5 text-lg text-white text-right">
               {formatearMoneda(totales.subtotal)}
             </td>
-            <td className="px-4 py-5 text-2xl text-white text-right font-extrabold">
+            <td className="px-6 py-5 text-2xl text-white text-right font-extrabold">
               {formatearMoneda(totales.total)}
             </td>
-            <td colSpan={2} className="px-4 py-5"></td>
+            <td colSpan={2} className="px-6 py-5"></td>
           </tr>
         )}
       </tbody>
