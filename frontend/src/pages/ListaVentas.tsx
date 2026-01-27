@@ -608,38 +608,32 @@ const handleExportarExcel = () => {
           Mostrando {ventasFiltradas.length} de {ventas.length} ventas
         </div>
         
-        {/* BOTONES FLOTANTES - ESQUINA DERECHA */}
-        <div className="fixed bottom-8 right-8 flex flex-col gap-3 z-50">
-          <button
-            onClick={() => {
-              const tabla = document.getElementById('tabla-contenido');
-              if (tabla) {
-                tabla.scrollTo({ top: 0, behavior: 'smooth' });
-              }
-            }}
-            className="p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg transition-all hover:scale-110"
-            title="Ir al inicio de la tabla"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 10l7-7m0 0l7 7m-7-7v18" />
-            </svg>
-          </button>
-          
-          <button
-            onClick={() => {
-              const tabla = document.getElementById('tabla-contenido');
-              if (tabla) {
-                tabla.scrollTo({ top: tabla.scrollHeight, behavior: 'smooth' });
-              }
-            }}
-            className="p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg transition-all hover:scale-110"
-            title="Ir al final de la tabla"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </button>
-        </div>
+      {/* BOTONES FLOTANTES - ESQUINA DERECHA */}
+<div className="fixed bottom-8 right-8 flex flex-col gap-3 z-50">
+  <button
+    onClick={() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }}
+    className="p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg transition-all hover:scale-110"
+    title="Ir al inicio de la página"
+  >
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
+  
+  <button
+    onClick={() => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }}
+    className="p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg transition-all hover:scale-110"
+    title="Ir al final de la página"
+  >
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+    </svg>
+  </button>
+</div>
         
       </div>
     </div>
