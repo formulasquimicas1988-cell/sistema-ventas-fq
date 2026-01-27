@@ -6,7 +6,7 @@ import axios from 'axios';
 import { Cliente,   ClienteFormData,  ApiResponse } from '../types/cliente.types';
 
 // URL base de la API
-const API_URL = 'http://localhost:3001/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
 
 export const clienteService = {
   /**
