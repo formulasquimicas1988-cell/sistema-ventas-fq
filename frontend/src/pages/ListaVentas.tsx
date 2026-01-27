@@ -427,224 +427,220 @@ const handleExportarExcel = () => {
     <div style={{ width: '1400px', height: '1px' }}></div>
   </div>
 
-  {/* CONTENEDOR CON BOTONES LATERALES */}
-  <div className="flex">
-    
-    {/* TABLA CON SCROLL ABAJO */}
-    <div 
-      id="tabla-contenido"
-      className="overflow-x-auto flex-1"
-      onScroll={(e) => {
-        const target = e.target as HTMLDivElement;
-        const scrollArriba = target.parentElement?.previousElementSibling as HTMLDivElement;
-        if (scrollArriba) {
-          scrollArriba.scrollLeft = target.scrollLeft;
-        }
-      }}
-    >
-      <table className="min-w-full divide-y divide-gray-200">
-        <thead className="bg-gray-50">
-          <tr>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Fecha
-            </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              N° Factura
-            </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Cliente
-            </th>
-            <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Vendedor
-            </th>
-            <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Gravado
-            </th>
-            <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Impuesto
-            </th>
-            <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Exento
-            </th>
-            <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-              M. Exonerado
-            </th>
-            <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Subtotal
-            </th>
-            <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Total
-            </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Estatus
-            </th>
-            <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Acciones
-            </th>
-          </tr>
-        </thead>
-        <tbody className="bg-white divide-y divide-gray-200">
-          {ventasFiltradas.map((venta) => (
-            <tr 
-              key={venta.id} 
-              className={`hover:bg-gray-50 ${Boolean(venta.anulada) ? 'bg-gray-50 opacity-60' : ''}`}
-            >
-              <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
-                {formatearFecha(venta.fecha)}
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
-                {venta.numero_factura}
-              </td>
-              <td className="px-4 py-3 text-sm text-gray-900">
+  {/* TABLA CON SCROLL ABAJO */}
+  <div 
+    id="tabla-contenido"
+    className="overflow-x-auto"
+    onScroll={(e) => {
+      const target = e.target as HTMLDivElement;
+      const scrollArriba = target.parentElement?.firstElementChild as HTMLDivElement;
+      if (scrollArriba) {
+        scrollArriba.scrollLeft = target.scrollLeft;
+      }
+    }}
+  >
+    <table className="min-w-full divide-y divide-gray-200">
+      <thead className="bg-gray-50">
+        <tr>
+          <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Fecha
+          </th>
+          <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            N° Factura
+          </th>
+          <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Cliente
+          </th>
+          <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Vendedor
+          </th>
+          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Gravado
+          </th>
+          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Impuesto
+          </th>
+          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Exento
+          </th>
+          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+            M. Exonerado
+          </th>
+          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Subtotal
+          </th>
+          <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Total
+          </th>
+          <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Estatus
+          </th>
+          <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Acciones
+          </th>
+        </tr>
+      </thead>
+      <tbody className="bg-white divide-y divide-gray-200">
+        {ventasFiltradas.map((venta) => (
+          <tr 
+            key={venta.id} 
+            className={`hover:bg-gray-50 ${Boolean(venta.anulada) ? 'bg-gray-50 opacity-60' : ''}`}
+          >
+            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
+              {formatearFecha(venta.fecha)}
+            </td>
+            <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
+              {venta.numero_factura}
+            </td>
+            <td className="px-4 py-3 text-sm text-gray-900">
+              {Boolean(venta.anulada) ? (
+                <span className="text-gray-400">-</span>
+              ) : (
+                venta.cliente_nombre
+              )}
+            </td>
+            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-600">
+              {Boolean(venta.anulada) ? (
+                <span className="text-gray-400">-</span>
+              ) : (
+                venta.vendedor_nombre || '-'
+              )}
+            </td>
+            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
+              <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
+                {formatearMoneda(Number(venta.gravado))}
+              </span>
+            </td>
+            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
+              <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
+                {formatearMoneda(Number(venta.impuesto))}
+              </span>
+            </td>
+            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
+              <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
+                {formatearMoneda(Number(venta.exento))}
+              </span>
+            </td>
+            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
+              <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
+                {formatearMoneda(Number(venta.monto_exonerado || 0))}
+              </span>
+            </td>
+            <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
+              <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
+                {formatearMoneda(Number(venta.subtotal))}
+              </span>
+            </td>
+            <td className="px-4 py-3 whitespace-nowrap text-sm font-bold text-gray-900 text-right">
+              <span className={Boolean(venta.anulada) ? 'line-through text-gray-400' : ''}>
+                {formatearMoneda(Number(venta.total))}
+              </span>
+            </td>
+            <td className="px-4 py-3 whitespace-nowrap">
+              <span className={`inline-flex px-3 py-1 text-xs rounded-full ${
+                getEstatusColor(venta.estatus, Boolean(venta.anulada))
+              }`}>
+                {Boolean(venta.anulada) ? 'ANULADA' : venta.estatus}
+              </span>
+            </td>
+            <td className="px-4 py-3 whitespace-nowrap text-sm">
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => navigate(`/ventas/${venta.id}`)}
+                  className="text-blue-600 hover:text-blue-800 font-medium"
+                >
+                  👁️ Ver
+                </button>
                 {Boolean(venta.anulada) ? (
-                  <span className="text-gray-400">-</span>
-                ) : (
-                  venta.cliente_nombre
-                )}
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-600">
-                {Boolean(venta.anulada) ? (
-                  <span className="text-gray-400">-</span>
-                ) : (
-                  venta.vendedor_nombre || '-'
-                )}
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
-                <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
-                  {formatearMoneda(Number(venta.gravado))}
-                </span>
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
-                <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
-                  {formatearMoneda(Number(venta.impuesto))}
-                </span>
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
-                <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
-                  {formatearMoneda(Number(venta.exento))}
-                </span>
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
-                <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
-                  {formatearMoneda(Number(venta.monto_exonerado || 0))}
-                </span>
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900 text-right">
-                <span className={Boolean(venta.anulada) ? 'text-gray-400' : ''}>
-                  {formatearMoneda(Number(venta.subtotal))}
-                </span>
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap text-sm font-bold text-gray-900 text-right">
-                <span className={Boolean(venta.anulada) ? 'line-through text-gray-400' : ''}>
-                  {formatearMoneda(Number(venta.total))}
-                </span>
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap">
-                <span className={`inline-flex px-3 py-1 text-xs rounded-full ${
-                  getEstatusColor(venta.estatus, Boolean(venta.anulada))
-                }`}>
-                  {Boolean(venta.anulada) ? 'ANULADA' : venta.estatus}
-                </span>
-              </td>
-              <td className="px-4 py-3 whitespace-nowrap text-sm">
-                <div className="flex items-center gap-2">
                   <button
-                    onClick={() => navigate(`/ventas/${venta.id}`)}
-                    className="text-blue-600 hover:text-blue-800 font-medium"
+                    onClick={() => handleAnular(venta.id, true)}
+                    className="text-green-600 hover:text-green-800 font-medium"
                   >
-                    👁️ Ver
+                    ↻ Reactivar
                   </button>
-                  {Boolean(venta.anulada) ? (
-                    <button
-                      onClick={() => handleAnular(venta.id, true)}
-                      className="text-green-600 hover:text-green-800 font-medium"
-                    >
-                      ↻ Reactivar
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => handleAnular(venta.id, false)}
-                      className="text-red-600 hover:text-red-800 font-medium"
-                    >
-                      ✕ Anular
-                    </button>
-                  )}
-                </div>
-              </td>
-            </tr>
-          ))}
-          
-          {/* FILA DE TOTALES */}
-          {ventasFiltradas.length > 0 && (
-            <tr className="bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold border-t-4 border-blue-800">
-              <td colSpan={4} className="px-4 py-5 text-base text-white text-right uppercase tracking-wider">
-                💰 TOTALES DEL MES:
-              </td>
-              <td className="px-4 py-5 text-base text-white text-right">
-                {formatearMoneda(totales.gravado)}
-              </td>
-              <td className="px-4 py-5 text-base text-white text-right">
-                {formatearMoneda(totales.impuesto)}
-              </td>
-              <td className="px-4 py-5 text-base text-white text-right">
-                {formatearMoneda(totales.exento)}
-              </td>
-              <td className="px-4 py-5 text-base text-white text-right">
-                {formatearMoneda(totales.monto_exonerado)}
-              </td>
-              <td className="px-4 py-5 text-base text-white text-right">
-                {formatearMoneda(totales.subtotal)}
-              </td>
-              <td className="px-4 py-5 text-2xl text-white text-right font-extrabold">
-                {formatearMoneda(totales.total)}
-              </td>
-              <td colSpan={2} className="px-4 py-5"></td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-    </div>
-
-    {/* BOTONES LATERALES PARA SCROLL VERTICAL */}
-    <div className="flex flex-col justify-center gap-2 px-2 bg-gray-50 border-l border-gray-200">
-      <button
-        onClick={() => {
-          const tabla = document.getElementById('tabla-contenido');
-          if (tabla) {
-            tabla.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-        className="p-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors shadow-md"
-        title="Ir al inicio"
-      >
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
-        </svg>
-      </button>
-      
-      <button
-        onClick={() => {
-          const tabla = document.getElementById('tabla-contenido');
-          if (tabla) {
-            tabla.scrollTo({ top: tabla.scrollHeight, behavior: 'smooth' });
-          }
-        }}
-        className="p-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors shadow-md"
-        title="Ir al final"
-      >
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
-      </button>
-    </div>
-
+                ) : (
+                  <button
+                    onClick={() => handleAnular(venta.id, false)}
+                    className="text-red-600 hover:text-red-800 font-medium"
+                  >
+                    ✕ Anular
+                  </button>
+                )}
+              </div>
+            </td>
+          </tr>
+        ))}
+        
+        {/* FILA DE TOTALES */}
+        {ventasFiltradas.length > 0 && (
+          <tr className="bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold border-t-4 border-blue-800">
+            <td colSpan={4} className="px-4 py-5 text-base text-white text-right uppercase tracking-wider">
+              💰 TOTALES DEL MES:
+            </td>
+            <td className="px-4 py-5 text-base text-white text-right">
+              {formatearMoneda(totales.gravado)}
+            </td>
+            <td className="px-4 py-5 text-base text-white text-right">
+              {formatearMoneda(totales.impuesto)}
+            </td>
+            <td className="px-4 py-5 text-base text-white text-right">
+              {formatearMoneda(totales.exento)}
+            </td>
+            <td className="px-4 py-5 text-base text-white text-right">
+              {formatearMoneda(totales.monto_exonerado)}
+            </td>
+            <td className="px-4 py-5 text-base text-white text-right">
+              {formatearMoneda(totales.subtotal)}
+            </td>
+            <td className="px-4 py-5 text-2xl text-white text-right font-extrabold">
+              {formatearMoneda(totales.total)}
+            </td>
+            <td colSpan={2} className="px-4 py-5"></td>
+          </tr>
+        )}
+      </tbody>
+    </table>
   </div>
 </div>
 
-        {/* Footer info */}
+   {/* Footer info */}
         <div className="mt-4 text-center text-sm text-gray-500">
           Mostrando {ventasFiltradas.length} de {ventas.length} ventas
         </div>
+        
+        {/* BOTONES FLOTANTES - ESQUINA DERECHA */}
+        <div className="fixed bottom-8 right-8 flex flex-col gap-3 z-50">
+          <button
+            onClick={() => {
+              const tabla = document.getElementById('tabla-contenido');
+              if (tabla) {
+                tabla.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            className="p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg transition-all hover:scale-110"
+            title="Ir al inicio de la tabla"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+          </button>
+          
+          <button
+            onClick={() => {
+              const tabla = document.getElementById('tabla-contenido');
+              if (tabla) {
+                tabla.scrollTo({ top: tabla.scrollHeight, behavior: 'smooth' });
+              }
+            }}
+            className="p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg transition-all hover:scale-110"
+            title="Ir al final de la tabla"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </button>
+        </div>
+        
       </div>
     </div>
   );
