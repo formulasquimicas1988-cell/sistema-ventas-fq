@@ -707,7 +707,7 @@ const guardarCambios = async () => {
                 >
                   <option value="PENDIENTE">PENDIENTE</option>
                   <option value="PAGADO">PAGADO</option>
-                  <option value="VENCIDO">VENCIDO</option>
+                 
                 </select>
               </div>
 

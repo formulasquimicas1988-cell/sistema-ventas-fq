@@ -472,7 +472,6 @@ const totales = calcularTotales(
                     >
                       <option value="PAGADO">PAGADO</option>
                       <option value="PENDIENTE">PENDIENTE</option>
-                      <option value="VENCIDO">VENCIDO</option>
                     </select>
                   </div>
 
