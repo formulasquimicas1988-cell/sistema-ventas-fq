@@ -116,7 +116,7 @@ const Dashboard: React.FC = () => {
       {/* Header con filtros */}
       <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-800">Dashboard</h1>
+          <h1 className="text-3xl font-bold text-gray-800">PANEL</h1>
           <p className="text-gray-600 mt-2">Vista general de tu negocio</p>
         </div>
         

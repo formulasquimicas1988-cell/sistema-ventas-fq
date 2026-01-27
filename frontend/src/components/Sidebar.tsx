@@ -10,7 +10,7 @@ const Sidebar: React.FC = () => {
   const location = useLocation();
 
   const menuItems = [
-     { path: '/dashboard', icon: '📊', label: 'Dashboard' },
+     { path: '/dashboard', icon: '📊', label: 'Panel' },
      { path: '/ventas', icon: '💵', label: 'Ventas' },
     { path: '/clientes', icon: '👥', label: 'Clientes' },
     { path: '/compras', icon: '🛒', label: 'Compras' },           // 👈 NUEVO
